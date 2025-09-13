@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Team Ace Hub</title>
+  <style>
+    /* General Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Times New Roman", serif;
+    }
+
+    body {
+      background: #f0f4f8;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    header {
+      text-align: center;
+      padding: 1.5rem;
+      background: linear-gradient(270deg, navy, green, purple, aqua);
+      background-size: 600% 600%;
+      color: white;
+      font-size: 2rem;
+      font-weight: bold;
+      animation: gradientMove 12s ease infinite;
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding: 1rem;
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    nav button {
+      flex: 1 1 180px;
+      max-width: 220px;
+      padding: 0.8rem 1rem;
+      border: none;
+      border-radius: 12px;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease;
+    }
+
+    nav button:hover {
+      transform: translateY(-3px);
+    }
+
+    /* Bubble burst */
+    nav button::after {
+      content: "";
+      position: absolute;
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      transform: scale(0);
+      opacity: 0;
+      pointer-events: none;
+      top: 50%;
+      left: 50%;
+      translate: -50% -50%;
+    }
+
+    nav button:active::after {
+      animation: bubble 0.4s ease forwards;
+    }
+
+    @keyframes bubble {
+      0% { transform: scale(0); opacity: 0.8; }
+      70% { transform: scale(1.5); opacity: 0.4; }
+      100% { transform: scale(2); opacity: 0; }
+    }
+
+    /* Button colors + bubble colors */
+    nav button:nth-child(1) { background: navy; }
+    nav button:nth-child(1)::after { background: rgba(26,35,126,0.5); }
+
+    nav button:nth-child(2) { background: green; }
+    nav button:nth-child(2)::after { background: rgba(46,125,50,0.5); }
+
+    nav button:nth-child(3) { background: #7e57c2; }
+    nav button:nth-child(3)::after { background: rgba(126,87,194,0.5); }
+
+    nav button:nth-child(4) { background: teal; }
+    nav button:nth-child(4)::after { background: rgba(0,151,167,0.5); }
+
+    iframe {
+      flex: 1;
+      width: 100%;
+      border: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 0.8rem;
+      background: #eee;
+      font-size: 0.9rem;
+    }
+
+    /* Responsive text sizing */
+    @media (max-width: 768px) {
+      header {
+        font-size: 1.5rem;
+      }
+      nav button {
+        font-size: 0.9rem;
+        flex: 1 1 45%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      nav button {
+        flex: 1 1 100%;
+      }
+    }
+  </style>
+  <!-- Load icons -->
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header>
+    Team Ace Hub
+  </header>
+
+  <nav>
+    <button onclick="loadPage('https://gelo-8.github.io/ONL8-1_GRP8/')">
+      <i class="fas fa-gavel"></i> ICT Related Legal Bases
+    </button>
+    <button onclick="loadPage('https://gelo-8.github.io/Group-8_Team-Ace_ONL8-1_EG3-4-Presentation/')">
+      <i class="fas fa-utensils"></i> Food Manufacturing
+    </button>
+    <button onclick="loadPage('https://gelo-8.github.io/LL_3/')">
+      <i class="fas fa-cut"></i> Dressmaking Tools & Equipment
+    </button>
+    <button onclick="loadPage('https://gelo-8.github.io/LL4/')">
+      <i class="fas fa-tools"></i> Industrial Arts Manuals
+    </button>
+  </nav>
+
+  <iframe id="viewer" src=""></iframe>
+
+  <footer>
+    © 2025 Team Ace | All Rights Reserved
+  </footer>
+
+  <script>
+    function loadPage(url) {
+      document.getElementById("viewer").src = url;
+    }
+  </script>
+</body>
+</html>
